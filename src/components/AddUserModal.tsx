@@ -1,4 +1,4 @@
-import { useState } from "react"
+import { useEffect, useState } from "react"
 import type { User } from "../types/User"
 
 interface AddUserModalProps {
@@ -11,6 +11,13 @@ const AddUserModal = ({ onAddUser, onClose }: AddUserModalProps) => {
   const [email, setEmail] = useState("")
   const [phone, setPhone] = useState("")
   const [errors, setErrors] = useState<{ [key: string]: string }>({})
+
+  useEffect(() => {
+    document.body.style.overflow = "hidden"
+    return () => {
+      document.body.style.overflow = "auto"
+    }
+  }, [])
 
   const validate = () => {
     const newErrors: { [key: string]: string } = {}
@@ -51,63 +58,102 @@ const AddUserModal = ({ onAddUser, onClose }: AddUserModalProps) => {
   }
 
   return (
-    <div className="fixed inset-0 bg-black/50 flex items-center justify-center z-50">
-      <div className="bg-white w-full max-w-md rounded-lg p-6 relative">
-        <button
-          onClick={onClose}
-          className="absolute top-3 right-3 text-gray-500 hover:text-gray-800"
-        >
-          ✕
-        </button>
+    <div
+      className="
+        fixed inset-0 z-50
+        flex items-center justify-center
+        bg-black/40 backdrop-blur-sm
+      "
+      onClick={onClose}
+    >
+      <div
+        onClick={e => e.stopPropagation()}
+        className="
+          bg-white w-full max-w-md rounded-2xl
+          p-6 shadow-xl
+          transform transition-all duration-300
+          animate-modal
+        "
+      >
+        {/* Header */}
+        <div className="flex justify-between items-center mb-6">
+          <h2 className="text-2xl font-bold text-gray-800">
+            Add New User
+          </h2>
+          <button
+            onClick={onClose}
+            className="text-gray-500 hover:text-red-800 hover:cursor-pointer hover:scale-105 transition-transform"
+          >
+            ✕
+          </button>
+        </div>
 
-        <h2 className="text-xl font-bold mb-4">Add New User</h2>
-
-        <form onSubmit={handleSubmit} className="space-y-4">
+        {/* Form */}
+        <form onSubmit={handleSubmit} className="space-y-5">
           <div>
+            <label className="block text-sm font-medium text-gray-700 mb-1">
+              Name
+            </label>
             <input
               type="text"
-              placeholder="Name"
               value={name}
               onChange={e => setName(e.target.value)}
-              className="w-full border px-3 py-2 rounded"
+              className="w-full px-4 py-2 border rounded-lg focus:ring-2 focus:ring-blue-500 outline-none"
+              placeholder="Enter full name"
             />
             {errors.name && (
-              <p className="text-red-500 text-sm">{errors.name}</p>
+              <p className="text-red-500 text-sm mt-1">{errors.name}</p>
             )}
           </div>
 
           <div>
+            <label className="block text-sm font-medium text-gray-700 mb-1">
+              Email
+            </label>
             <input
               type="email"
-              placeholder="Email"
               value={email}
               onChange={e => setEmail(e.target.value)}
-              className="w-full border px-3 py-2 rounded"
+              className="w-full px-4 py-2 border rounded-lg focus:ring-2 focus:ring-blue-500 outline-none"
+              placeholder="Enter email address"
             />
             {errors.email && (
-              <p className="text-red-500 text-sm">{errors.email}</p>
+              <p className="text-red-500 text-sm mt-1">{errors.email}</p>
             )}
           </div>
 
           <div>
+            <label className="block text-sm font-medium text-gray-700 mb-1">
+              Phone
+            </label>
             <input
               type="text"
-              placeholder="Phone"
               value={phone}
               onChange={e => setPhone(e.target.value)}
-              className="w-full border px-3 py-2 rounded"
+              className="w-full px-4 py-2 border rounded-lg focus:ring-2 focus:ring-blue-500 outline-none"
+              placeholder="Enter phone number"
             />
             {errors.phone && (
-              <p className="text-red-500 text-sm">{errors.phone}</p>
+              <p className="text-red-500 text-sm mt-1">{errors.phone}</p>
             )}
           </div>
 
-          <button
-            type="submit"
-            className="w-full bg-blue-600 text-white py-2 rounded hover:bg-blue-700 transition"
-          >
-            Add User
-          </button>
+          {/* Actions */}
+          <div className="flex justify-end gap-3 pt-4">
+            <button
+              type="button"
+              onClick={onClose}
+              className="px-4 py-2 rounded-lg border text-gray-700 hover:bg-red-700 hover:text-white hover:cursor-pointer transition-transform hover:scale-105"
+            >
+              Cancel
+            </button>
+            <button
+              type="submit"
+              className="px-5 py-2 rounded-lg bg-blue-600 text-white hover:bg-blue-700 hover:cursor-pointer transition-transform hover:scale-105"
+            >
+              Add User
+            </button>
+          </div>
         </form>
       </div>
     </div>

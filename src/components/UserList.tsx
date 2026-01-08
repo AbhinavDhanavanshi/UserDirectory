@@ -1,4 +1,5 @@
 import type { User } from "../types/User"
+import UserCard from "./UserCard"
 
 interface UserListProps {
   users: User[]
@@ -7,19 +8,18 @@ interface UserListProps {
 
 const UserList = ({ users, onUserClick }: UserListProps) => {
   return (
-    <div className="grid gap-4">
+    <div className="
+      grid gap-4
+      grid-cols-1
+      sm:grid-cols-2
+      lg:grid-cols-3
+    ">
       {users.map(user => (
-        <div
+        <UserCard
           key={user.id}
+          user={user}
           onClick={() => onUserClick(user)}
-          className="bg-white p-4 rounded-lg shadow-sm hover:shadow-md cursor-pointer transition"
-        >
-          <h2 className="text-lg font-semibold text-gray-800">
-            {user.name}
-          </h2>
-          <p className="text-sm text-gray-600">{user.email}</p>
-          <p className="text-sm text-gray-600">{user.phone}</p>
-        </div>
+        />
       ))}
     </div>
   )
